@@ -1,0 +1,135 @@
+# Editor service is the whole webapp not just the editor
+service: editor
+runtime: python27
+api_version: 1
+threadsafe: true
+# Deployment:
+# C:\Users\daf\Documents\aliadoc\aliadoc-src\appengine>C:\Python27\python.exe -u "C:\Program Files (x86)\Google\google_appengine\appcfg.py" --oauth2_credential_file=C:\Users\daf\Documents\aliadoc\.appcfg_oauth2_tokens update loading.yaml
+
+# inbound_services:
+#   - warmup
+
+instance_class: F1
+automatic_scaling:
+  target_cpu_utilization: 0.85
+  min_instances: 0
+  max_instances: 2
+  min_pending_latency: 30ms
+  max_pending_latency: automatic
+  max_concurrent_requests: 30
+
+handlers:
+- url: /robots\.txt
+  static_files: static/robots.txt
+  upload: static/robots\.txt
+
+- url: /favicon\.ico
+  static_files: favicon.ico
+  upload: favicon\.ico
+  expiration: 30d
+  secure: optional
+
+- url: /js
+  static_dir: editor/js
+  secure: optional
+  http_headers:
+    Access-Control-Allow-Origin: '*'
+
+- url: /_next
+  static_dir: editor/_next
+  secure: optional
+  http_headers:
+    Access-Control-Allow-Origin: '*'
+
+- url: /css
+  static_dir: editor/css
+  secure: optional
+
+- url: /_ah/warmup
+  script: editor.app
+  secure: optional
+
+- url: /.*
+  script: editor.app
+  secure: optional
+  # redirect_http_response_code: 301
+  # secure: always
+
+env_variables:
+  VERSION: '15'
+  # Change to false in Production
+  # DEBUG: false
+  DEBUG: true
+  CHECK_PASSWORD_HASH: false
+  APP_HOST: 'app.aliadoc.com'
+  TIMEZONE: 'America/Mexico_City'
+  GOOGLE_APPLICATION_CREDENTIALS: '[VALUE]'
+  GCLOUD_API_KEY: '[VALUE]'
+  GCLOUD_TRANSLATE_ENDPOINT: 'https://translation.googleapis.com/v3beta1/projects/project-1688901003422055671:translateText'
+  GCLOUD_PROJECT_ID: '[VALUE]'
+  APP_SECRET: '[VALUE]'
+  SITE_SESSION_SECRET_KEY: '[VALUE]'
+  SUBSCRIPTION_UNIQUE_TOKEN: '[VALUE]'
+  # pubsub
+  TOPIC_APP: '[VALUE]'
+  TOPIC_FIREBASE: '[VALUE]'
+  # image uploads
+  UPLOAD_BLOB_IMG_URL: 'http://df180914.appspot.com/_oh/dev/uu0522'
+  DELETE_BLOB_IMG_URL: 'http://df180914.appspot.com/_oh/dev/db0522/'
+  IMAGE_QUALITY: 96
+  IMAGE_WIDTH: 2048
+  # photo services
+  PIXABAY_ENDPOINT: 'https://pixabay.com/api'
+  PIXABAY_API_KEY: '[VALUE]'
+  PEXELS_ENDPOINT: 'https://api.pexels.com/v1/search'
+  PEXELS_API_KEY: '[VALUE]'
+  # UNSPLASH_ENDPOINT: 'https://api.unsplash.com/photos' # THIS ENDPOINT GIVES NO METADATA
+  UNSPLASH_ENDPOINT: 'https://api.unsplash.com/search/photos'
+  UNSPLASH_ACCESS: '[VALUE]'
+  # Shopify Apps
+  SHOPIFY_APP_ID: 'editor'
+  SHOPIFY_API_KEY: '[VALUE]'
+  SHOPIFY_API_SECRET_KEY: '[VALUE]'
+  SHOPIFY_API_VERSION: '2021-04'
+  SHOPIFY_API_KEY_DEV: '[VALUE]'
+  SHOPIFY_API_SECRET_KEY_DEV: '[VALUE]'
+  SHOPIFY_API_VERSION_DEV: '2021-04'
+  SHOPIFY_PAGE_TWEAKS_APP_ID: 'page-tweaks'
+  SHOPIFY_PAGE_TWEAKS_API_KEY_DEV: '[VALUE]'
+  SHOPIFY_PAGE_TWEAKS_API_SECRET_KEY_DEV: '[VALUE]'
+  SHOPIFY_PAGE_TWEAKS_API_VERSION_DEV: '2021-01'
+  # @TODO DEFINE SHOPIFY_PAGE_TWEAKS_API_KEY/SHOPIFY_PAGE_TWEAKS_API_SECRET_KEY for production app
+  # Other
+  AMAZON_ACCESS_KEY: '[VALUE]'
+  AMAZON_SECRET_ACCESS_KEY: '[VALUE]'
+  AMAZON_TRANSLATE_ENDPOINT: 'https://translate.us-west-2.amazonaws.com'
+  MICROSOFT_COGNITIVESRV_KEY: '[VALUE]'
+  MICROSOFT_TRANSLATE_ENDPOINT: 'https://api.cognitive.microsofttranslator.com/translate?api-version=3.0'
+  YANDEX_TRANSLATE_KEY: '[VALUE]'
+  YANDEX_TRANSLATE_ENDPOINT: 'https://translate.yandex.net/api/v1.5/tr.json/translate'
+  SCREENSHOTLAYER_KEY: '[VALUE]'
+  SCREENSHOTLAYER_ENDPOINT: 'http://api.screenshotlayer.com/api/capture'
+  SENDGRID_KEY: '[VALUE]'
+  SENDGRID_U: '[VALUE]'
+  SENDGRID_P: '[VALUE]'
+  RECAPTCHA_SECRET: '[VALUE]'
+  IPAPI_KEY: '[VALUE]'
+  IPAPI_ENDPOINT: 'http://api.ipapi.com/'
+  AVATAR_GEN: 'https://www.gravatar.com/avatar/{}?d=https%3A%2F%2Fui-avatars.com%2Fapi%2F/{}/128/de751f/ffffff/2/0.5/false/false/true'
+
+libraries:
+- name: lxml
+  version: latest
+- name: ssl
+  version: latest
+- name: pytz
+  version: latest
+- name: ujson
+  version: latest
+- name: markupsafe
+  version: latest
+- name: jinja2
+  version: latest
+
+skip_files:
+- ^(.*/)?.*\.py[co]$

@@ -1,0 +1,28 @@
+Payment Successfull
+
+
+Thank you for your your purchase.
+
+Your account Publish credits has been updated.
+
+It may take a few minutes for the changes to be reflected. Please reload the App page to make sure your credits are updated.
+
+
+
+
+---------------------
+PURCHASE DETAILS
+---------------------
+
+Selected Pack: {{ name }}
+
+Publish Credits: {{ credits }}
+
+Total Paid: {{ total }}
+
+Currency: {{ currency }}
+
+
+
+
+Aliadoc.

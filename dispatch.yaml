@@ -1,0 +1,6 @@
+dispatch:
+  - url: "app.aliadoc.com/*"
+    service: editor
+
+  - url: "loading.aliadoc.com/*"
+    service: loading

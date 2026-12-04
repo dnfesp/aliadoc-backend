@@ -1,0 +1,58 @@
+application: project-1688901003422055671
+version: 2
+service: default
+runtime: python27
+api_version: 1
+threadsafe: true
+# Deploy individual services to gcloud: >gcloud app deploy --project project-1688901003422055671 "C:\Users\daf\Documents\aliadoc\aliadoc-src\appengine-fum\app.yaml" "C:\Users\daf\Documents\aliadoc\aliadoc-src\appengine-fum\worker.yaml"
+handlers:
+- url: /favicon\.ico
+  static_files: favicon.ico
+  upload: favicon\.ico
+
+- url: /_ah/bounce
+  script: handle_bounce.app
+  login: admin
+
+- url: /internal/events/pubsub/.*
+  script: routing.app
+  login: admin
+
+- url: /internal/tasks/reminders/.*
+  script: routing.app
+  login: admin
+
+- url: .*
+  script: routing.app
+  secure: optional
+
+env_variables:
+  GOOGLE_APPLICATION_CREDENTIALS: '[VALUE]'
+  GCLOUD_API_KEY: '[VALUE]'
+  UPLOAD_BLOB_IMG_URL: 'http://df180914.appspot.com/_oh/dev/uu0522'
+  DELETE_BLOB_IMG_URL: 'http://df180914.appspot.com/_oh/dev/db0522/'
+  SENDGRID_KEY: '[VALUE]'
+  SENDGRID_U: '[VALUE]'
+  SENDGRID_P: '[VALUE]'
+  RECAPTCHA_SECRET: '[VALUE]'
+  SITE_SESSION_SECRET_KEY: '[VALUE]'
+  # sandbox or live
+  PAYPAL_MODE: 'live'
+  PAYPAL_ID: '[VALUE]'
+  PAYPAL_SECRET: '[VALUE]'
+  # pubsub
+  TOPIC_APP: 'aliadoc'
+  TOPIC_FIREBASE: '[VALUE]'
+  # photo services
+  PIXABAY_API_KEY: '[VALUE]'
+  PEXELS_API_KEY: '[VALUE]'
+  UNSPLASH_ACCESS: '[VALUE]'
+
+libraries:
+- name: webapp2
+  version: "2.5.2"
+- name: ssl
+  version: "2.7.11"
+
+skip_files:
+- ^(.*/)?.*\.py[co]$

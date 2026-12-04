@@ -1,0 +1,22 @@
+Problem Report:
+
+
+A problem report with the following information was received.
+
+User ID: {{ user_id }}
+
+Page ID: {{ page_id }}
+
+URL: {{ url }}
+
+Mobile: {{ mobile }}
+
+Problem: {{ problem }}
+
+Description:
+{{ description }}
+
+
+
+
+-Aliadoc Support
