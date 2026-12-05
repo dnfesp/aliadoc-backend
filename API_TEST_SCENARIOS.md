@@ -2,7 +2,7 @@
 
 ## Purpose and scope
 
-This document defines the first API contract suite for the routes currently registered in `routing.py`. It is a migration acceptance specification, not test code. Tests should be implemented after the application has a Python 3.14 baseline and framework-independent route/service seams.
+This document defines the first API contract suite for the routes currently registered in `routing.py`. It is a migration acceptance specification, not test code. Tests should be implemented after the application has a Python 3.12 baseline and framework-independent route/service seams.
 
 The suite covers route registration, methods, path parameters, request validation, response shape, authorization, error handling, and the Redis-backed replacement for the legacy Pub/Sub message transport. It does not call external business integrations. PayPal, SendGrid, image search/upload providers, Google Fonts, and other Google APIs remain outside this phase; where a route invokes one, test only its route contract and use a fake boundary if a handler-level case is needed.
 
